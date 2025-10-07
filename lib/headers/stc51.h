@@ -1,3 +1,6 @@
+#include <clangd.h>
+#include <keil.h>
+
 #ifndef _STC51_H
 #define _STC51_H
 typedef unsigned char uint8;

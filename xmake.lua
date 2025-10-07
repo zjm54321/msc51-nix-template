@@ -1,4 +1,5 @@
 add_rules("mode.debug", "mode.release")
+add_rules("plugin.compile_commands.autoupdate", {outputdir = "build"})
 
 -- 芯片内存参数（按需改）
 local xram_size = 0  

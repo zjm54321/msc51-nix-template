@@ -6,40 +6,15 @@ Copyright (c) 1988-2002 Keil Elektronik GmbH and Keil Software, Inc.
 All rights reserved.
 --------------------------------------------------------------------------*/
 
+#include <clangd.h>
+#include <keil.h>
+
 #ifndef __REG52_H__
 #define __REG52_H__
 
 #ifndef __SDCC
 #error "This header file must be used for SDCC compiler !"
 #endif
-
-/* redefine some keywords */
-
-// primitive type
-typedef __sfr sfr;
-typedef __sfr16 sfr16;
-typedef __sfr32 sfr32;
-typedef __sbit sbit;
-typedef __bit bit;
-
-// keywords
-#define interrupt __interrupt
-#define using __using
-#define _at_ __at
-#define _priority_
-#define _task_
-
-// storage type
-#define reentrant __reentrant
-#define compact
-#define small __near
-#define large __far
-#define data __data
-#define bdata
-#define idata __idata
-#define pdata __pdata
-#define xdata __xdata
-#define code __code
 
 /*  BYTE Registers  */
 __sfr __at(0x80) P0;
