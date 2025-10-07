@@ -1,13 +1,5 @@
-#include <clangd.h>
-#include <keil.h>
-
 #ifndef _STC51_H
 #define _STC51_H
-typedef unsigned char uint8;
-typedef unsigned short uint16;
-typedef unsigned int uint32;
-typedef __bit bit;
-typedef _Bool bool;
 
 #if defined(STC89) || defined(STC90)
     #include <stc89xx.h>
