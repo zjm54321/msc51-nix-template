@@ -38,9 +38,10 @@ This template provides a basic setup for developing 8051 projects using the SDCC
 | STC      | stcflash | yes   |
 
 ## Todo
--[] Support Debugging tool
--[] Support more flashing tools
--[] Support edsim51
+- [ ] Support Debugging tool
+- [ ] Support more flashing tools
+- [ ] Support edsim51
+- [ ] Support naken-asm
 
 ## Example
 
