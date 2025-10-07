@@ -1,0 +1,45 @@
+add_rules("mode.debug", "mode.release")
+
+-- 芯片内存参数（按需改）
+local xram_size = 0  
+local iram_size = 256  
+local code_size = 8192 
+local chip = ""
+local runner = ""
+
+
+-- 工具链/架构
+set_toolchains("sdcc")
+set_arch("mcs51")
+
+-- 库目标：公开 include/ 头，编译 lib/ 源码
+target("lib")
+    set_kind("static")
+    add_includedirs("include", {public = true})
+    add_includedirs("include/headers", {public = true})
+    add_includedirs("lib", {public = false})
+    add_files("lib/**.c")
+
+-- 应用目标：依赖库并链接
+target("mcs51")
+    set_kind("binary")
+    add_deps("lib")
+    add_files("src/**.c")
+    -- SDCC 相关优化/链接选项（按需启用/调整）
+    add_ldflags("--model-small")
+    add_ldflags("--xram-size "..xram_size)
+    add_ldflags("--iram-size "..iram_size)
+    add_ldflags("--code-size "..code_size)
+    add_ldflags("--opt-code-size")
+    add_cflags("--opt-code-size")
+    add_asflags("-l")
+
+task("clean")
+    on_run(function ()
+        os.tryrm("build")
+        print("Clean all build files.")
+    end)
+    set_menu {
+        usage = "xmake clean",
+        description = "Clean all build files.",
+    }
