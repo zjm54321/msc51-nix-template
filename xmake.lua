@@ -16,7 +16,7 @@ set_arch("mcs51")
 target("lib")
     set_kind("static")
     add_includedirs("include", {public = true})
-    add_includedirs("include/headers", {public = true})
+    add_includedirs("lib/headers", {public = true})
     add_includedirs("lib", {public = false})
     add_files("lib/**.c")
 
@@ -32,7 +32,12 @@ target("mcs51")
     add_ldflags("--code-size "..code_size)
     add_ldflags("--opt-code-size")
     add_cflags("--opt-code-size")
-    add_asflags("-l")
+
+    before_build(function (target)
+        local task = import("core.project.task")
+        task.run("format")
+    end)
+
 
 task("clean")
     on_run(function ()
@@ -42,4 +47,32 @@ task("clean")
     set_menu {
         usage = "xmake clean",
         description = "Clean all build files.",
+    }
+
+task("format")
+    on_run(function ()
+        import("core.base.option")
+        import("lib.detect.find_tool")
+        
+        local tool = find_tool("clang-format")
+        if not tool then
+            raise("clang-format not found!")
+        end
+        
+        local files = option.get("files") or {"src/**.c", "include/**.h|include/headers/**.h"}
+        for _, pattern in ipairs(files) do
+            local filelist = os.files(pattern)
+            for _, file in ipairs(filelist) do
+                os.execv(tool.program, {"-i", file})
+            end
+        end
+        print("Formatted files.")
+    end)
+    
+    set_menu {
+        usage = "xmake format [options]",
+        description = "格式化代码文件",
+        options = {
+            {'f', "files", "vs", nil, "要格式化的文件模式"}
+        }
     }

@@ -36,6 +36,7 @@
             packages = [
               # tools
               pkgs.xmake
+              pkgs.clang-tools
 
               # compiler
               naken_asm
