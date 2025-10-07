@@ -118,3 +118,15 @@ task("flash")
         usage = "xmake flash [options]",
         description = "Flash the compiled binary to the microcontroller",
     }
+
+task("emulate")
+    on_run(function ()
+        os.exec("xmake build")
+        local bin = "$(builddir)/mcs51.bin"
+        os.exec("emu8051 " .. bin)
+    end)
+
+    set_menu {
+        usage = "xmake emulate",
+        description = "Run the compiled binary in an 8051 emulator",
+    }

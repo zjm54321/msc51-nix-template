@@ -29,6 +29,7 @@
           stcflash = pkgs.callPackage ./nix/stcflash.nix { };
           stcgal = pkgs.callPackage ./nix/stcgal.nix { };
           naken_asm = pkgs.callPackage ./nix/naken_asm.nix { };
+          emu8051 = pkgs.callPackage ./nix/emu8051.nix { };
         in
         {
           default = pkgs.mkShell {
@@ -41,7 +42,10 @@
               # compiler
               naken_asm
               pkgs.sdcc
-              
+
+              # emulator
+              emu8051
+
               # programmer
               stcflash
               stcgal

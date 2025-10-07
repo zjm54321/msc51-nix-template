@@ -38,7 +38,7 @@ stdenv.mkDerivation rec {
     runHook postInstall
   '';
 
-  meta = with lib;{
+  meta = with lib; {
     description = "A command line programmer for STC 8051 microcontroller.";
     homepage = "https://github.com/sms-wyt/stcflash";
     license = licenses.gpl3Plus;
