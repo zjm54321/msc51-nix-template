@@ -37,6 +37,7 @@ target("lib")
 -- 应用目标：依赖库并链接
 target("mcs51")
     set_kind("binary")
+    set_extension(".ihx")
     add_deps("lib")
     add_files("src/**.c")
     add_defines(get_config("chip"))
@@ -107,7 +108,7 @@ task("flash")
         end
 
         local port = option.get("port") or "/dev/ttyUSB0"
-        local bin = "$(builddir)/mcs51.bin"
+        local bin = "$(builddir)/mcs51.ihx"
 
         import("privilege.sudo")
         sudo.run("%s -p %s %s", tool, port, bin)
@@ -122,7 +123,7 @@ task("flash")
 task("emulate")
     on_run(function ()
         os.exec("xmake build")
-        local bin = "$(builddir)/mcs51.bin"
+        local bin = "$(builddir)/mcs51.ihx"
         os.exec("emu8051 " .. bin)
     end)
 
