@@ -12,16 +12,16 @@ set_arch("mcs51")
 
 option("chip")
     -- 默认 8051
-    set_default("8051")
+    set_default("STC89")
     set_showmenu(true)
     set_description("Select chip model")
     -- 可选值列表，必须与 stc51.h 中的宏一致
     set_values(
-        "8051",
+        "MCS51",
         -- STC 系列
-        "STC89", "STC90", "STC90AD","STC10", "STC11", "STC12C52", "STC12C5A",
-        "STC12C20","STC12C54", "STC12C56","STC12H","STC15F104E", "STC15F204EA",
-        "STC15","STC8A", "STC8F", "STC8C", "STC8G", "STC8H","STC8A8K64D4"
+        "STC89" , "STC90" , "STC90AD" , "STC10" , "STC11" , "STC12C52" , "STC12C5A" ,
+        "STC12C20" , "STC12C54" , "STC12C56" , "STC12H" , "STC15F104E" , "STC15F204EA" ,
+        "STC15" , "STC8A" , "STC8F" , "STC8C" , "STC8G" , "STC8H" , "STC8A8K64D4"
     )
 option_end()
 
@@ -74,7 +74,7 @@ task("format")
         
         local tool = find_tool("clang-format")
         
-        local files = option.get("files") or {"src/**.c", "include/**.h|include/headers/**.h"}
+        local files = option.get("files") or {"src/**.c", "include/**.h|include/headers/**.h" , "lib/**.h|lib/headers/**.h"}
         for _, pattern in ipairs(files) do
             local filelist = os.files(pattern)
             for _, file in ipairs(filelist) do

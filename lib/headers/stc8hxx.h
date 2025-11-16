@@ -1,224 +1,221 @@
-#ifndef __STC8H_H__
-#define __STC8H_H__
+#pragma once
 
 /////////////////////////////////////////////////
 
-//包含本头文件后,不用另外再包含"REG51.H"
+// 包含本头文件后,不用另外再包含"REG51.H"
 
-__sfr __at (0x80) P0;
-__sbit __at (0x80+0) P00;
-__sbit __at (0x80+1) P01;
-__sbit __at (0x80+2) P02;
-__sbit __at (0x80+3) P03;
-__sbit __at (0x80+4) P04;
-__sbit __at (0x80+5) P05;
-__sbit __at (0x80+6) P06;
-__sbit __at (0x80+7) P07;
-__sfr __at (0x81) SP;
-__sfr __at (0x82) DPL;
-__sfr __at (0x83) DPH;
-__sfr __at (0x84) S4CON;
-__sfr __at (0x85) S4BUF;
-__sfr __at (0x87) PCON;
-__sfr __at (0x88) TCON;
-__sbit __at (0x88+7) TF1;
-__sbit __at (0x88+6) TR1;
-__sbit __at (0x88+5) TF0;
-__sbit __at (0x88+4) TR0;
-__sbit __at (0x88+3) IE1;
-__sbit __at (0x88+2) IT1;
-__sbit __at (0x88+1) IE0;
-__sbit __at (0x88+0) IT0;
-__sfr __at (0x89) TMOD;
-__sfr __at (0x8a) TL0;
-__sfr __at (0x8b) TL1;
-__sfr __at (0x8c) TH0;
-__sfr __at (0x8d) TH1;
-__sfr __at (0x8e) AUXR;
-__sfr __at (0x8f) INTCLKO;
-__sfr __at (0x90) P1;
-__sbit __at (0x90+0) P10;
-__sbit __at (0x90+1) P11;
-__sbit __at (0x90+2) P12;
-__sbit __at (0x90+3) P13;
-__sbit __at (0x90+4) P14;
-__sbit __at (0x90+5) P15;
-__sbit __at (0x90+6) P16;
-__sbit __at (0x90+7) P17;
-__sfr __at (0x91) P1M1;
-__sfr __at (0x92) P1M0;
-__sfr __at (0x93) P0M1;
-__sfr __at (0x94) P0M0;
-__sfr __at (0x95) P2M1;
-__sfr __at (0x96) P2M0;
-__sfr __at (0x98) SCON;
-__sbit __at (0x98+7) SM0;
-__sbit __at (0x98+6) SM1;
-__sbit __at (0x98+5) SM2;
-__sbit __at (0x98+4) REN;
-__sbit __at (0x98+3) TB8;
-__sbit __at (0x98+2) RB8;
-__sbit __at (0x98+1) TI;
-__sbit __at (0x98+0) RI;
-__sfr __at (0x99) SBUF;
-__sfr __at (0x9a) S2CON;
-__sfr __at (0x9b) S2BUF;
-__sfr __at (0x9d) IRCBAND;
-__sfr __at (0x9e) LIRTRIM;
-__sfr __at (0x9f) IRTRIM;
-__sfr __at (0xa0) P2;
-__sbit __at (0xa0+0) P20;
-__sbit __at (0xa0+1) P21;
-__sbit __at (0xa0+2) P22;
-__sbit __at (0xa0+3) P23;
-__sbit __at (0xa0+4) P24;
-__sbit __at (0xa0+5) P25;
-__sbit __at (0xa0+6) P26;
-__sbit __at (0xa0+7) P27;
-__sfr __at (0xa2) P_SW1;
-__sfr __at (0xa8) IE;
-__sbit __at (0xa8+7) EA;
-__sbit __at (0xa8+6) ELVD;
-__sbit __at (0xa8+5) EADC;
-__sbit __at (0xa8+4) ES;
-__sbit __at (0xa8+3) ET1;
-__sbit __at (0xa8+2) EX1;
-__sbit __at (0xa8+1) ET0;
-__sbit __at (0xa8+0) EX0;
-__sfr __at (0xa9) SADDR;
-__sfr __at (0xaa) WKTCL;
-__sfr __at (0xab) WKTCH;
-__sfr __at (0xac) S3CON;
-__sfr __at (0xad) S3BUF;
-__sfr __at (0xae) TA;
-__sfr __at (0xaf) IE2;
-__sfr __at (0xb0) P3;
-__sbit __at (0xb0+0) P30;
-__sbit __at (0xb0+1) P31;
-__sbit __at (0xb0+2) P32;
-__sbit __at (0xb0+3) P33;
-__sbit __at (0xb0+4) P34;
-__sbit __at (0xb0+5) P35;
-__sbit __at (0xb0+6) P36;
-__sbit __at (0xb0+7) P37;
-__sfr __at (0xb1) P3M1;
-__sfr __at (0xb2) P3M0;
-__sfr __at (0xb3) P4M1;
-__sfr __at (0xb4) P4M0;
-__sfr __at (0xb5) IP2;
-__sfr __at (0xb6) IP2H;
-__sfr __at (0xb7) IPH;
-__sfr __at (0xb8) IP;
-__sbit __at (0xb8+7) PPCA;
-__sbit __at (0xb8+6) PLVD;
-__sbit __at (0xb8+5) PADC;
-__sbit __at (0xb8+4) PS;
-__sbit __at (0xb8+3) PT1;
-__sbit __at (0xb8+2) PX1;
-__sbit __at (0xb8+1) PT0;
-__sbit __at (0xb8+0) PX0;
-__sfr __at (0xb9) SADEN;
-__sfr __at (0xba) P_SW2;
-__sfr __at (0xbc) ADC_CONTR;
-__sfr __at (0xbd) ADC_RES;
-__sfr __at (0xbe) ADC_RESL;
-__sfr __at (0xc0) P4;
-__sbit __at (0xc0+0) P40;
-__sbit __at (0xc0+1) P41;
-__sbit __at (0xc0+2) P42;
-__sbit __at (0xc0+3) P43;
-__sbit __at (0xc0+4) P44;
-__sbit __at (0xc0+5) P45;
-__sbit __at (0xc0+6) P46;
-__sbit __at (0xc0+7) P47;
-__sfr __at (0xc1) WDT_CONTR;
-__sfr __at (0xc2) IAP_DATA;
-__sfr __at (0xc3) IAP_ADDRH;
-__sfr __at (0xc4) IAP_ADDRL;
-__sfr __at (0xc5) IAP_CMD;
-__sfr __at (0xc6) IAP_TRIG;
-__sfr __at (0xc7) IAP_CONTR;
-__sfr __at (0xc8) P5;
-__sbit __at (0xc8+0) P50;
-__sbit __at (0xc8+1) P51;
-__sbit __at (0xc8+2) P52;
-__sbit __at (0xc8+3) P53;
-__sbit __at (0xc8+4) P54;
-__sbit __at (0xc8+5) P55;
-__sbit __at (0xc8+6) P56;
-__sbit __at (0xc8+7) P57;
-__sfr __at (0xc9) P5M1;
-__sfr __at (0xca) P5M0;
-__sfr __at (0xcb) P6M1;
-__sfr __at (0xcc) P6M0;
-__sfr __at (0xcd) SPSTAT;
-__sfr __at (0xce) SPCTL;
-__sfr __at (0xcf) SPDAT;
-__sfr __at (0xd0) PSW;
-__sbit __at (0xd0+7) CY;
-__sbit __at (0xd0+6) AC;
-__sbit __at (0xd0+5) F0;
-__sbit __at (0xd0+4) RS1;
-__sbit __at (0xd0+3) RS0;
-__sbit __at (0xd0+2) OV;
-__sbit __at (0xd0+1) F1;
-__sbit __at (0xd0+0) P;
-__sfr __at (0xd1) T4T3M;
-__sfr __at (0xd2) T4H;
-__sfr __at (0xd3) T4L;
-__sfr __at (0xd4) T3H;
-__sfr __at (0xd5) T3L;
-__sfr __at (0xd6) T2H;
-__sfr __at (0xd7) T2L;
-__sfr __at (0xdc) USBCLK;
-__sfr __at (0xde) ADCCFG;
-__sfr __at (0xdf) IP3;
-__sfr __at (0xe0) ACC;
-__sfr __at (0xe1) P7M1;
-__sfr __at (0xe2) P7M0;
-__sfr __at (0xe3) DPS;
-__sfr __at (0xe4) DPL1;
-__sfr __at (0xe5) DPH1;
-__sfr __at (0xe6) CMPCR1;
-__sfr __at (0xe7) CMPCR2;
-__sfr __at (0xe8) P6;
-__sbit __at (0xe8+0) P60;
-__sbit __at (0xe8+1) P61;
-__sbit __at (0xe8+2) P62;
-__sbit __at (0xe8+3) P63;
-__sbit __at (0xe8+4) P64;
-__sbit __at (0xe8+5) P65;
-__sbit __at (0xe8+6) P66;
-__sbit __at (0xe8+7) P67;
-__sfr __at (0xec) USBDAT;
-__sfr __at (0xee) IP3H;
-__sfr __at (0xef) AUXINTIF;
-__sfr __at (0xf0) B;
-__sfr __at (0xf4) USBCON;
-__sfr __at (0xf5) IAP_TPS;
-__sfr __at (0xf8) P7;
-__sbit __at (0xf8+0) P70;
-__sbit __at (0xf8+1) P71;
-__sbit __at (0xf8+2) P72;
-__sbit __at (0xf8+3) P73;
-__sbit __at (0xf8+4) P74;
-__sbit __at (0xf8+5) P75;
-__sbit __at (0xf8+6) P76;
-__sbit __at (0xf8+7) P77;
-__sfr __at (0xfc) USBADR;
-__sfr __at (0xff) RSTCFG;
+__sfr __at(0x80) P0;
+__sbit __at(0x80 + 0) P00;
+__sbit __at(0x80 + 1) P01;
+__sbit __at(0x80 + 2) P02;
+__sbit __at(0x80 + 3) P03;
+__sbit __at(0x80 + 4) P04;
+__sbit __at(0x80 + 5) P05;
+__sbit __at(0x80 + 6) P06;
+__sbit __at(0x80 + 7) P07;
+__sfr __at(0x81) SP;
+__sfr __at(0x82) DPL;
+__sfr __at(0x83) DPH;
+__sfr __at(0x84) S4CON;
+__sfr __at(0x85) S4BUF;
+__sfr __at(0x87) PCON;
+__sfr __at(0x88) TCON;
+__sbit __at(0x88 + 7) TF1;
+__sbit __at(0x88 + 6) TR1;
+__sbit __at(0x88 + 5) TF0;
+__sbit __at(0x88 + 4) TR0;
+__sbit __at(0x88 + 3) IE1;
+__sbit __at(0x88 + 2) IT1;
+__sbit __at(0x88 + 1) IE0;
+__sbit __at(0x88 + 0) IT0;
+__sfr __at(0x89) TMOD;
+__sfr __at(0x8a) TL0;
+__sfr __at(0x8b) TL1;
+__sfr __at(0x8c) TH0;
+__sfr __at(0x8d) TH1;
+__sfr __at(0x8e) AUXR;
+__sfr __at(0x8f) INTCLKO;
+__sfr __at(0x90) P1;
+__sbit __at(0x90 + 0) P10;
+__sbit __at(0x90 + 1) P11;
+__sbit __at(0x90 + 2) P12;
+__sbit __at(0x90 + 3) P13;
+__sbit __at(0x90 + 4) P14;
+__sbit __at(0x90 + 5) P15;
+__sbit __at(0x90 + 6) P16;
+__sbit __at(0x90 + 7) P17;
+__sfr __at(0x91) P1M1;
+__sfr __at(0x92) P1M0;
+__sfr __at(0x93) P0M1;
+__sfr __at(0x94) P0M0;
+__sfr __at(0x95) P2M1;
+__sfr __at(0x96) P2M0;
+__sfr __at(0x98) SCON;
+__sbit __at(0x98 + 7) SM0;
+__sbit __at(0x98 + 6) SM1;
+__sbit __at(0x98 + 5) SM2;
+__sbit __at(0x98 + 4) REN;
+__sbit __at(0x98 + 3) TB8;
+__sbit __at(0x98 + 2) RB8;
+__sbit __at(0x98 + 1) TI;
+__sbit __at(0x98 + 0) RI;
+__sfr __at(0x99) SBUF;
+__sfr __at(0x9a) S2CON;
+__sfr __at(0x9b) S2BUF;
+__sfr __at(0x9d) IRCBAND;
+__sfr __at(0x9e) LIRTRIM;
+__sfr __at(0x9f) IRTRIM;
+__sfr __at(0xa0) P2;
+__sbit __at(0xa0 + 0) P20;
+__sbit __at(0xa0 + 1) P21;
+__sbit __at(0xa0 + 2) P22;
+__sbit __at(0xa0 + 3) P23;
+__sbit __at(0xa0 + 4) P24;
+__sbit __at(0xa0 + 5) P25;
+__sbit __at(0xa0 + 6) P26;
+__sbit __at(0xa0 + 7) P27;
+__sfr __at(0xa2) P_SW1;
+__sfr __at(0xa8) IE;
+__sbit __at(0xa8 + 7) EA;
+__sbit __at(0xa8 + 6) ELVD;
+__sbit __at(0xa8 + 5) EADC;
+__sbit __at(0xa8 + 4) ES;
+__sbit __at(0xa8 + 3) ET1;
+__sbit __at(0xa8 + 2) EX1;
+__sbit __at(0xa8 + 1) ET0;
+__sbit __at(0xa8 + 0) EX0;
+__sfr __at(0xa9) SADDR;
+__sfr __at(0xaa) WKTCL;
+__sfr __at(0xab) WKTCH;
+__sfr __at(0xac) S3CON;
+__sfr __at(0xad) S3BUF;
+__sfr __at(0xae) TA;
+__sfr __at(0xaf) IE2;
+__sfr __at(0xb0) P3;
+__sbit __at(0xb0 + 0) P30;
+__sbit __at(0xb0 + 1) P31;
+__sbit __at(0xb0 + 2) P32;
+__sbit __at(0xb0 + 3) P33;
+__sbit __at(0xb0 + 4) P34;
+__sbit __at(0xb0 + 5) P35;
+__sbit __at(0xb0 + 6) P36;
+__sbit __at(0xb0 + 7) P37;
+__sfr __at(0xb1) P3M1;
+__sfr __at(0xb2) P3M0;
+__sfr __at(0xb3) P4M1;
+__sfr __at(0xb4) P4M0;
+__sfr __at(0xb5) IP2;
+__sfr __at(0xb6) IP2H;
+__sfr __at(0xb7) IPH;
+__sfr __at(0xb8) IP;
+__sbit __at(0xb8 + 7) PPCA;
+__sbit __at(0xb8 + 6) PLVD;
+__sbit __at(0xb8 + 5) PADC;
+__sbit __at(0xb8 + 4) PS;
+__sbit __at(0xb8 + 3) PT1;
+__sbit __at(0xb8 + 2) PX1;
+__sbit __at(0xb8 + 1) PT0;
+__sbit __at(0xb8 + 0) PX0;
+__sfr __at(0xb9) SADEN;
+__sfr __at(0xba) P_SW2;
+__sfr __at(0xbc) ADC_CONTR;
+__sfr __at(0xbd) ADC_RES;
+__sfr __at(0xbe) ADC_RESL;
+__sfr __at(0xc0) P4;
+__sbit __at(0xc0 + 0) P40;
+__sbit __at(0xc0 + 1) P41;
+__sbit __at(0xc0 + 2) P42;
+__sbit __at(0xc0 + 3) P43;
+__sbit __at(0xc0 + 4) P44;
+__sbit __at(0xc0 + 5) P45;
+__sbit __at(0xc0 + 6) P46;
+__sbit __at(0xc0 + 7) P47;
+__sfr __at(0xc1) WDT_CONTR;
+__sfr __at(0xc2) IAP_DATA;
+__sfr __at(0xc3) IAP_ADDRH;
+__sfr __at(0xc4) IAP_ADDRL;
+__sfr __at(0xc5) IAP_CMD;
+__sfr __at(0xc6) IAP_TRIG;
+__sfr __at(0xc7) IAP_CONTR;
+__sfr __at(0xc8) P5;
+__sbit __at(0xc8 + 0) P50;
+__sbit __at(0xc8 + 1) P51;
+__sbit __at(0xc8 + 2) P52;
+__sbit __at(0xc8 + 3) P53;
+__sbit __at(0xc8 + 4) P54;
+__sbit __at(0xc8 + 5) P55;
+__sbit __at(0xc8 + 6) P56;
+__sbit __at(0xc8 + 7) P57;
+__sfr __at(0xc9) P5M1;
+__sfr __at(0xca) P5M0;
+__sfr __at(0xcb) P6M1;
+__sfr __at(0xcc) P6M0;
+__sfr __at(0xcd) SPSTAT;
+__sfr __at(0xce) SPCTL;
+__sfr __at(0xcf) SPDAT;
+__sfr __at(0xd0) PSW;
+__sbit __at(0xd0 + 7) CY;
+__sbit __at(0xd0 + 6) AC;
+__sbit __at(0xd0 + 5) F0;
+__sbit __at(0xd0 + 4) RS1;
+__sbit __at(0xd0 + 3) RS0;
+__sbit __at(0xd0 + 2) OV;
+__sbit __at(0xd0 + 1) F1;
+__sbit __at(0xd0 + 0) P;
+__sfr __at(0xd1) T4T3M;
+__sfr __at(0xd2) T4H;
+__sfr __at(0xd3) T4L;
+__sfr __at(0xd4) T3H;
+__sfr __at(0xd5) T3L;
+__sfr __at(0xd6) T2H;
+__sfr __at(0xd7) T2L;
+__sfr __at(0xdc) USBCLK;
+__sfr __at(0xde) ADCCFG;
+__sfr __at(0xdf) IP3;
+__sfr __at(0xe0) ACC;
+__sfr __at(0xe1) P7M1;
+__sfr __at(0xe2) P7M0;
+__sfr __at(0xe3) DPS;
+__sfr __at(0xe4) DPL1;
+__sfr __at(0xe5) DPH1;
+__sfr __at(0xe6) CMPCR1;
+__sfr __at(0xe7) CMPCR2;
+__sfr __at(0xe8) P6;
+__sbit __at(0xe8 + 0) P60;
+__sbit __at(0xe8 + 1) P61;
+__sbit __at(0xe8 + 2) P62;
+__sbit __at(0xe8 + 3) P63;
+__sbit __at(0xe8 + 4) P64;
+__sbit __at(0xe8 + 5) P65;
+__sbit __at(0xe8 + 6) P66;
+__sbit __at(0xe8 + 7) P67;
+__sfr __at(0xec) USBDAT;
+__sfr __at(0xee) IP3H;
+__sfr __at(0xef) AUXINTIF;
+__sfr __at(0xf0) B;
+__sfr __at(0xf4) USBCON;
+__sfr __at(0xf5) IAP_TPS;
+__sfr __at(0xf8) P7;
+__sbit __at(0xf8 + 0) P70;
+__sbit __at(0xf8 + 1) P71;
+__sbit __at(0xf8 + 2) P72;
+__sbit __at(0xf8 + 3) P73;
+__sbit __at(0xf8 + 4) P74;
+__sbit __at(0xf8 + 5) P75;
+__sbit __at(0xf8 + 6) P76;
+__sbit __at(0xf8 + 7) P77;
+__sfr __at(0xfc) USBADR;
+__sfr __at(0xff) RSTCFG;
 
-//如下特殊功能寄存器位于扩展RAM区域
-//访问这些寄存器,需先将P_SW2的BIT7设置为1,才可正常读写
-
-/////////////////////////////////////////////////
-//FF00H-FFFFH
-/////////////////////////////////////////////////
-
-
+// 如下特殊功能寄存器位于扩展RAM区域
+// 访问这些寄存器,需先将P_SW2的BIT7设置为1,才可正常读写
 
 /////////////////////////////////////////////////
-//FE00H-FEFFH
+// FF00H-FFFFH
+/////////////////////////////////////////////////
+
+/////////////////////////////////////////////////
+// FE00H-FEFFH
 /////////////////////////////////////////////////
 
 #define CKSEL (*(unsigned char volatile __xdata *)0xfe00)
@@ -484,7 +481,7 @@ __sfr __at (0xff) RSTCFG;
 #define PWMB_OISR (*(unsigned char volatile __xdata *)0xfeff)
 
 /////////////////////////////////////////////////
-//FD00H-FDFFH
+// FD00H-FDFFH
 /////////////////////////////////////////////////
 
 #define P0INTE (*(unsigned char volatile __xdata *)0xfd00)
@@ -531,7 +528,7 @@ __sfr __at (0xff) RSTCFG;
 #define PIN_IPH (*(unsigned char volatile __xdata *)0xfd61)
 
 /////////////////////////////////////////////////
-//FC00H-FCFFH
+// FC00H-FCFFH
 /////////////////////////////////////////////////
 
 #define MD3 (*(unsigned char volatile __xdata *)0xfcf0)
@@ -544,7 +541,7 @@ __sfr __at (0xff) RSTCFG;
 #define OPCON (*(unsigned char volatile __xdata *)0xfcf7)
 
 /////////////////////////////////////////////////
-//FB00H-FBFFH
+// FB00H-FBFFH
 /////////////////////////////////////////////////
 
 #define COMEN (*(unsigned char volatile __xdata *)0xfb00)
@@ -647,7 +644,7 @@ __sfr __at (0xff) RSTCFG;
 #define TSTH15L (*(unsigned char volatile __xdata *)0xfb6f)
 
 /////////////////////////////////////////////////
-//FA00H-FAFFH
+// FA00H-FAFFH
 /////////////////////////////////////////////////
 
 #define DMA_ADC_CFG (*(unsigned char volatile __xdata *)0xfa10)
@@ -753,8 +750,4 @@ __sfr __at (0xff) RSTCFG;
 #define DMA_LCM_RXAH (*(unsigned char volatile __xdata *)0xfa77)
 #define DMA_LCM_RXAL (*(unsigned char volatile __xdata *)0xfa78)
 
-
 /////////////////////////////////////////////////
-
-#endif
-
