@@ -152,18 +152,19 @@ __sbit __at(0xD0 + 6) AC;  // auxiliary carry flag
 __sbit __at(0xD0 + 5) F0;  // bit addressable general purpose flag 0
 __sbit __at(0xD0 + 4) RS1; // register R0-R7 bank selection high bit
 __sbit __at(0xD0 + 3) RS0; // register R0-R7 bank selection low bit
-#define MASK_PSW_RS 0x18   // bit mask of register R0-R7 bank selection
-                           // RS1 & RS0: register R0-R7 bank selection
-                           //    00 - bank 0, R0-R7 @ address 0x00-0x07
-                           //    01 - bank 1, R0-R7 @ address 0x08-0x0F
-                           //    10 - bank 2, R0-R7 @ address 0x10-0x17
-                           //    11 - bank 3, R0-R7 @ address 0x18-0x1F
-__sbit __at(0xD0 + 2) OV;  // overflow flag
-__sbit __at(0xD0 + 1) F1;  // bit addressable general purpose flag 1
-__sbit __at(0xD0 + 0) P;   // ReadOnly: parity flag
-__sfr __at(0xE0) ACC;      // accumulator
-__sfr __at(0xF0) B;        // general purpose register B
-__sfr __at(0x81) SP;       // stack pointer
+#define MASK_PSW_RS                                                            \
+    0x18                  // bit mask of register R0-R7 bank selection
+                          // RS1 & RS0: register R0-R7 bank selection
+                          //    00 - bank 0, R0-R7 @ address 0x00-0x07
+                          //    01 - bank 1, R0-R7 @ address 0x08-0x0F
+                          //    10 - bank 2, R0-R7 @ address 0x10-0x17
+                          //    11 - bank 3, R0-R7 @ address 0x18-0x1F
+__sbit __at(0xD0 + 2) OV; // overflow flag
+__sbit __at(0xD0 + 1) F1; // bit addressable general purpose flag 1
+__sbit __at(0xD0 + 0) P;  // ReadOnly: parity flag
+__sfr __at(0xE0) ACC;     // accumulator
+__sfr __at(0xF0) B;       // general purpose register B
+__sfr __at(0x81) SP;      // stack pointer
 // sfr16 DPTR          = 0x82;         // DPTR pointer, little-endian
 __sfr __at(0x82) DPL;      // data pointer low
 __sfr __at(0x83) DPH;      // data pointer high
@@ -550,9 +551,8 @@ __sfr __at(0x8D) TH1; // high byte of timer 1 count
 __sfr __at(0x98) SCON; // UART0 control (serial port control)
 __sbit __at(0x98 + 7)
     SM0; // UART0 mode bit0, selection data bit: 0=8 bits data, 1=9 bits data
-__sbit __at(0x98 +
-            6) SM1; // UART0 mode bit1, selection baud rate: 0=fixed, 1=variable
-                    // SM0 & SM1: UART0 mode
+__sbit __at(0x98 + 6) SM1; // UART0 mode bit1, selection baud rate: 0=fixed,
+                           // 1=variable SM0 & SM1: UART0 mode
 //    00 - mode 0, shift Register, baud rate fixed at: Fsys/12
 //    01 - mode 1, 8-bit UART,     baud rate = variable by timer1 or timer2
 //    overflow rate 10 - mode 2, 9-bit UART,     baud rate fixed at:

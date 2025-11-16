@@ -222,21 +222,21 @@ __sbit __at(0xD8 + 6) CR;
 __sbit __at(0xD8 + 2) CCF2;
 __sbit __at(0xD8 + 1) CCF1;
 __sbit __at(0xD8 + 0) CCF0;
-__sfr __at(0xD9) CMOD;   // 0xxx,x000 PCA 工作模式寄存器
-__sfr __at(0xE9) CL;     // 0000,0000 PCA计数器低字节
-__sfr __at(0xF9) CH;     // 0000,0000 PCA计数器高字节
-__sfr __at(0xDA) CCAPM0; // 0000,0000 PCA模块0的PWM寄存器
-__sfr __at(0xDB) CCAPM1; // 0000,0000 PCA模块1的PWM寄存器
-__sfr __at(0xDC) CCAPM2; // 0000,0000 PCA模块2的PWM 寄存器
-__sfr __at(0xEA) CCAP0L; // 0000,0000 PCA模块0的捕捉/比较寄存器低字节
-__sfr __at(0xEB) CCAP1L; // 0000,0000 PCA模块1的捕捉/比较寄存器低字节
-__sfr __at(0xEC) CCAP2L; // 0000,0000 PCA模块2的捕捉/比较寄存器低字节
+__sfr __at(0xD9) CMOD;     // 0xxx,x000 PCA 工作模式寄存器
+__sfr __at(0xE9) CL;       // 0000,0000 PCA计数器低字节
+__sfr __at(0xF9) CH;       // 0000,0000 PCA计数器高字节
+__sfr __at(0xDA) CCAPM0;   // 0000,0000 PCA模块0的PWM寄存器
+__sfr __at(0xDB) CCAPM1;   // 0000,0000 PCA模块1的PWM寄存器
+__sfr __at(0xDC) CCAPM2;   // 0000,0000 PCA模块2的PWM 寄存器
+__sfr __at(0xEA) CCAP0L;   // 0000,0000 PCA模块0的捕捉/比较寄存器低字节
+__sfr __at(0xEB) CCAP1L;   // 0000,0000 PCA模块1的捕捉/比较寄存器低字节
+__sfr __at(0xEC) CCAP2L;   // 0000,0000 PCA模块2的捕捉/比较寄存器低字节
 __sfr __at(0xF2) PCA_PWM0; // xxxx,xx00 PCA模块0的PWM寄存器
 __sfr __at(0xF3) PCA_PWM1; // xxxx,xx00 PCA模块1的PWM寄存器
 __sfr __at(0xF4) PCA_PWM2; // xxxx,xx00 PCA模块1的PWM寄存器
-__sfr __at(0xFA) CCAP0H; // 0000,0000 PCA模块0的捕捉/比较寄存器高字节
-__sfr __at(0xFB) CCAP1H; // 0000,0000 PCA模块1的捕捉/比较寄存器高字节
-__sfr __at(0xFC) CCAP2H; // 0000,0000 PCA模块2的捕捉/比较寄存器高字节
+__sfr __at(0xFA) CCAP0H;   // 0000,0000 PCA模块0的捕捉/比较寄存器高字节
+__sfr __at(0xFB) CCAP1H;   // 0000,0000 PCA模块1的捕捉/比较寄存器高字节
+__sfr __at(0xFC) CCAP2H;   // 0000,0000 PCA模块2的捕捉/比较寄存器高字节
 
 // 比较器特殊功能寄存器
 __sfr __at(0xE6) CMPCR1; // 0000,0000 比较器控制寄存器1

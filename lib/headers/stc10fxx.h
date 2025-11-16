@@ -253,10 +253,10 @@ __sbit __at(0x88 + 0) IT0;
 //-----------------------------------
 __sfr __at(0x89) TMOD; // T0/T1 Modes             GATE1 C/T1  M1_1  M1_0  GATE0
                        // C/T0  M0_1  M0_0   0000,0000
-__sfr __at(0x8A) TL0; // T0 Low Byte 0000,0000
-__sfr __at(0x8C) TH0; // T0 High Byte 0000,0000
-__sfr __at(0x8B) TL1; // T1 Low Byte 0000,0000
-__sfr __at(0x8D) TH1; // T1 High Byte 0000,0000
+__sfr __at(0x8A) TL0;  // T0 Low Byte 0000,0000
+__sfr __at(0x8C) TH0;  // T0 High Byte 0000,0000
+__sfr __at(0x8B) TL1;  // T1 Low Byte 0000,0000
+__sfr __at(0x8D) TH1;  // T1 High Byte 0000,0000
 //--------------------------------------------------------------------------------
 // 新一代 1T 8051系列 单片机串行口特殊功能寄存器
 //                                          7     6     5     4     3     2 1 0
@@ -386,18 +386,18 @@ __sfr __at(0xF3) PCA_PWM1; // PCA 模块1 PWM 寄存器。            -   -   - 
 //                                             0   Reset Value
 __sfr __at(0xBC) ADC_CONTR; // A/D 转换控制寄存器 ADC_POWER SPEED1 SPEED0
                             // ADC_FLAG ADC_START CHS2 CHS1 CHS0 0000,0000
-__sfr __at(0xBD) ADC_RES; // A/D 转换结果高8位 ADCV.9 ADCV.8 ADCV.7 ADCV.6
-                          // ADCV.5 ADCV.4 ADCV.3 ADCV.2    0000,0000
-__sfr __at(0xBE) ADC_RESL; // A/D 转换结果低2位 ADCV.1 ADCV.0    0000,0000
+__sfr __at(0xBD) ADC_RES;   // A/D 转换结果高8位 ADCV.9 ADCV.8 ADCV.7 ADCV.6
+                            // ADCV.5 ADCV.4 ADCV.3 ADCV.2    0000,0000
+__sfr __at(0xBE) ADC_RESL;  // A/D 转换结果低2位 ADCV.1 ADCV.0    0000,0000
 //--------------------------------------------------------------------------------
 // 新一代 1T 8051系列 单片机 SPI 特殊功能寄存器
 //                                      7     6     5     4     3     2     1 0
 //                                      Reset Value
-__sfr __at(0xCE) SPCTL; // SPI Control Register  SSIG  SPEN  DORD  MSTR  CPOL
-                        // CPHA  SPR1  SPR0  0000,0100
+__sfr __at(0xCE) SPCTL;  // SPI Control Register  SSIG  SPEN  DORD  MSTR  CPOL
+                         // CPHA  SPR1  SPR0  0000,0100
 __sfr __at(0xCD) SPSTAT; // SPI Status Register   SPIF  WCOL   -     -     - -
                          // -     -    00xx,xxxx
-__sfr __at(0xCF) SPDAT; // SPI Data Register 0000,0000
+__sfr __at(0xCF) SPDAT;  // SPI Data Register 0000,0000
 //--------------------------------------------------------------------------------
 // 新一代 1T 8051系列 单片机 IAP/ISP 特殊功能寄存器
 __sfr __at(0xC2) IAP_DATA;

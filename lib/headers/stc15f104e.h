@@ -119,7 +119,7 @@ __sfr __at(0x97) CLK_DIV;   // xxxx,x000 时钟分频控制寄存器
 __sfr __at(0xA1) BUS_SPEED; // xx10,x011 总线速度控制寄存器
 __sfr __at(0x9D) P1ASF;     // 0000,0000 端口1模拟功能配置寄存器
 __sfr __at(0xBA) P_SW2;     // 0000,0000 外设端口切换寄存器
-__sfr __at(0xBB) IRC_CLKO; // 0000,0000 内部振荡器时钟输出控制寄存器
+__sfr __at(0xBB) IRC_CLKO;  // 0000,0000 内部振荡器时钟输出控制寄存器
 
 // 中断特殊功能寄存器
 __sfr __at(0xA8) IE; // 0000,0000 中断控制寄存器
@@ -216,20 +216,20 @@ __sbit __at(0xD8 + 6) CR;
 __sbit __at(0xD8 + 2) CCF2;
 __sbit __at(0xD8 + 1) CCF1;
 __sbit __at(0xD8 + 0) CCF0;
-__sfr __at(0xD9) CMOD;   // 0xxx,x000 PCA 工作模式寄存器
-__sfr __at(0xE9) CL;     // 0000,0000 PCA计数器低字节
-__sfr __at(0xF9) CH;     // 0000,0000 PCA计数器高字节
-__sfr __at(0xDA) CCAPM0; // 0000,0000 PCA模块0的PWM寄存器
-__sfr __at(0xDB) CCAPM1; // 0000,0000 PCA模块1的PWM寄存器
-__sfr __at(0xDC) CCAPM2; // 0000,0000 PCA模块2的PWM 寄存器
-__sfr __at(0xEA) CCAP0L; // 0000,0000 PCA模块0的捕捉/比较寄存器低字节
-__sfr __at(0xEB) CCAP1L; // 0000,0000 PCA模块1的捕捉/比较寄存器低字节
-__sfr __at(0xEC) CCAP2L; // 0000,0000 PCA模块2的捕捉/比较寄存器低字节
+__sfr __at(0xD9) CMOD;     // 0xxx,x000 PCA 工作模式寄存器
+__sfr __at(0xE9) CL;       // 0000,0000 PCA计数器低字节
+__sfr __at(0xF9) CH;       // 0000,0000 PCA计数器高字节
+__sfr __at(0xDA) CCAPM0;   // 0000,0000 PCA模块0的PWM寄存器
+__sfr __at(0xDB) CCAPM1;   // 0000,0000 PCA模块1的PWM寄存器
+__sfr __at(0xDC) CCAPM2;   // 0000,0000 PCA模块2的PWM 寄存器
+__sfr __at(0xEA) CCAP0L;   // 0000,0000 PCA模块0的捕捉/比较寄存器低字节
+__sfr __at(0xEB) CCAP1L;   // 0000,0000 PCA模块1的捕捉/比较寄存器低字节
+__sfr __at(0xEC) CCAP2L;   // 0000,0000 PCA模块2的捕捉/比较寄存器低字节
 __sfr __at(0xF2) PCA_PWM0; // xxxx,xx00 PCA模块0的PWM寄存器
 __sfr __at(0xF3) PCA_PWM1; // xxxx,xx00 PCA模块1的PWM寄存器
 __sfr __at(0xF4) PCA_PWM2; // xxxx,xx00 PCA模块1的PWM寄存器
-__sfr __at(0xFA) CCAP0H; // 0000,0000 PCA模块0的捕捉/比较寄存器高字节
-__sfr __at(0xFB) CCAP1H; // 0000,0000 PCA模块1的捕捉/比较寄存器高字节
-__sfr __at(0xFC) CCAP2H; // 0000,0000 PCA模块2的捕捉/比较寄存器高字节
+__sfr __at(0xFA) CCAP0H;   // 0000,0000 PCA模块0的捕捉/比较寄存器高字节
+__sfr __at(0xFB) CCAP1H;   // 0000,0000 PCA模块1的捕捉/比较寄存器高字节
+__sfr __at(0xFC) CCAP2H;   // 0000,0000 PCA模块2的捕捉/比较寄存器高字节
 
 /////////////////////////////////////////////////
